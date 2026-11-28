@@ -24,12 +24,12 @@
 2. Verify the worker can recover from a timed-out or cancelled parse.
 3. Find and load a template from the pinned NTC catalog using a readable platform and command label.
 
-**Plans:** 2 plans
+**Plans:** 2/2 plans complete
 **Wave 1**
-- [ ] 19-01-PLAN.md — Browser parser and production worker verification
+- [x] 19-01-PLAN.md — Browser parser and production worker verification
 
 **Wave 2** *(blocked on Wave 1 completion)*
-- [ ] 19-02-PLAN.md — Versioned NTC catalog and integration verification
+- [x] 19-02-PLAN.md — Versioned NTC catalog and integration verification
 
 ### Phase 20: Guided workspace and local review
 

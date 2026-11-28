@@ -2,8 +2,8 @@
 
 ## Parser
 
-- [ ] **FSM-01**: Parse pasted CLI output and editable templates in a browser worker using upstream TextFSM, with cancellation or a timeout and no input uploads.
-- [ ] **FSM-02**: Find a template from a versioned, attributed NTC catalog by platform or command, and edit the loaded template.
+- [x] **FSM-01**: Parse pasted CLI output and editable templates in a browser worker using upstream TextFSM, with cancellation or a timeout and no input uploads.
+- [x] **FSM-02**: Find a template from a versioned, attributed NTC catalog by platform or command, and edit the loaded template.
 
 ## Workspace
 
@@ -19,8 +19,8 @@
 
 | Requirement | Phase | Status |
 | --- | --- | --- |
-| FSM-01 | 19 | Pending |
-| FSM-02 | 19 | Pending |
+| FSM-01 | 19 | Complete |
+| FSM-02 | 19 | Complete |
 | FSM-03 | 20 | Pending |
 | FSM-04 | 20 | Pending |
 | FSM-05 | 20 | Pending |

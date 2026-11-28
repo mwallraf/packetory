@@ -1,9 +1,9 @@
 ---
 phase: 19
 slug: browser-parser-and-template-catalog
-status: draft
-nyquist_compliant: false
-wave_0_complete: false
+status: complete
+nyquist_compliant: true
+wave_0_complete: true
 ---
 
 # Phase 19 Validation Strategy
