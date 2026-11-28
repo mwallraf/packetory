@@ -22,3 +22,86 @@ test("runs the local example, copies JSON and invalidates stale results", async 
   await template.press("Control+Enter");
   await expect(page.getByText(/Check the template syntax/)).toBeVisible();
 });
+
+test("protects drafts while browsing, supports keyboard snippets, and undoes insertion", async ({ page }) => {
+  await page.goto("/tools/textfsm");
+  const browse = page.getByRole("button", { name: "Browse templates" });
+  await browse.click();
+  const search = page.getByRole("textbox", { name: "Search by platform or command" });
+  await expect(search).toBeFocused();
+  await search.fill("zzzz-no-template");
+  await expect(page.getByText(/No matching templates/)).toBeVisible();
+  await search.press("Escape");
+  await expect(browse).toBeFocused();
+
+  await page.getByRole("button", { name: "Write your own" }).click();
+  const editor = page.getByRole("textbox", { name: "TextFSM template" });
+  const original = "Value FIRST (\\w+)\n\nStart\n  ^start";
+  await editor.fill(original);
+  await page.getByLabel("CLI output").fill("keep this output");
+  const insert = page.getByRole("button", { name: "Insert snippet" });
+  await insert.focus();
+  await insert.press("Enter");
+  await page.getByRole("menuitem", { name: /Add a record rule/ }).focus();
+  await page.keyboard.press("Enter");
+  await expect(editor).toHaveValue(/\^PATTERN -> Record/);
+  await expect(editor).toBeFocused();
+  expect(await editor.evaluate((element: HTMLTextAreaElement) => element.value.slice(element.selectionStart, element.selectionEnd))).toBe("PATTERN");
+  await editor.press("Control+z");
+  await expect(editor).toHaveValue(original);
+
+  await browse.click();
+  await search.fill("Cisco IOS show ip interface brief");
+  const candidate = page.getByRole("button", { name: "Cisco IOS show ip interface brief", exact: true });
+  const dismissed = page.waitForEvent("dialog").then((dialog) => dialog.dismiss());
+  await Promise.all([candidate.click(), dismissed]);
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await expect(page.locator("#fsm-template")).toHaveValue(original);
+  const accepted = page.waitForEvent("dialog").then((dialog) => dialog.accept());
+  await Promise.all([candidate.click(), accepted]);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page.getByLabel("CLI output")).toHaveValue("keep this output");
+  await page.getByRole("button", { name: "Edit template" }).click();
+  await expect(editor).toHaveValue(/^Value INTERFACE/);
+});
+
+for (const scenario of [
+  { name: "desktop-light", width: 1366, height: 850, dark: false },
+  { name: "mobile-dark", width: 390, height: 844, dark: true },
+  { name: "narrow-light", width: 320, height: 700, dark: false },
+]) {
+  test(`reviews ${scenario.name} layout and records parse time`, async ({ page, context }, testInfo) => {
+    test.setTimeout(45_000);
+    await page.setViewportSize({ width: scenario.width, height: scenario.height });
+    await page.emulateMedia({ colorScheme: scenario.dark ? "dark" : "light" });
+    if (scenario.name === "mobile-dark") {
+      const session = await context.newCDPSession(page);
+      await session.send("Network.enable");
+      await session.send("Network.setCacheDisabled", { cacheDisabled: true });
+      await session.send("Network.emulateNetworkConditions", {
+        offline: false, latency: 75, downloadThroughput: 1_250_000, uploadThroughput: 625_000,
+      });
+      await session.send("Emulation.setCPUThrottlingRate", { rate: 4 });
+    }
+    await page.goto("/tools/textfsm");
+    await page.getByRole("button", { name: "Start from an example", exact: true }).click();
+    const output = page.getByLabel("CLI output");
+    const parse = page.getByRole("button", { name: "Parse", exact: true });
+    const table = page.getByRole("table");
+    const start = Date.now();
+    await parse.click();
+    await expect(table).toBeVisible({ timeout: 32_000 });
+    const cold = Date.now() - start;
+    await output.fill("Gi0/4 up");
+    const restart = Date.now();
+    await parse.click();
+    await expect(table.getByRole("cell", { name: "Gi0/4" })).toBeVisible();
+    const warm = Date.now() - restart;
+    console.log(`${scenario.name}: cold ${cold} ms, warm ${warm} ms`);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(scenario.width);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    const path = testInfo.outputPath("workspace.png");
+    await page.screenshot({ path, fullPage: true });
+    await testInfo.attach("workspace", { path, contentType: "image/png" });
+  });
+}
