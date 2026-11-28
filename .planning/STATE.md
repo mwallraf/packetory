@@ -4,10 +4,10 @@ milestone: v1.6
 current_phase: 20
 status: completed
 stopped_at: Phase 20 complete — all phases complete
-last_updated: "2026-11-28T18:27:08.717Z"
+last_updated: "2026-11-28T18:35:08.930Z"
 last_activity: 2026-11-28
 last_activity_desc: Phase 20 complete
-state_head: c2e5604a1ef0e66a8b33c24a1116cb31a8c4be59
+state_head: c91275aa2eb21e8cc1d831ad95891762f9d92bfb
 progress:
   total_phases: 2
   completed_phases: 2
@@ -219,6 +219,7 @@ None yet.
 | 14 | Improve Packetory search discovery | 2026-11-27 | b08146a | [20261127-packetory-search](./quick/20261127-packetory-search/) |
 | 15 | Add line numbers to both TextFSM editors | 2026-11-28 | 3c66368 | — |
 | 16 | Add opt-in TextFSM live parsing and warm-up | 2026-11-28 | c2e5604 | — |
+| 17 | Integrate TextFSM discovery and deploy Vercel Preview | 2026-11-28 | c91275a | — |
 
 ## Deferred Items
 
