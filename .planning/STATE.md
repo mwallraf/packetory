@@ -4,10 +4,10 @@ milestone: v1.6
 current_phase: 20
 status: completed
 stopped_at: Phase 20 complete — all phases complete
-last_updated: "2026-11-28T18:12:16.994Z"
+last_updated: "2026-11-28T18:18:30.625Z"
 last_activity: 2026-11-28
 last_activity_desc: Phase 20 complete
-state_head: b208072a7df3e4bcd87c1017ea8ccc22bbd4a883
+state_head: 3c66368b14a800ebf3c3166ed9d2dc030ed67985
 progress:
   total_phases: 2
   completed_phases: 2
@@ -217,6 +217,7 @@ None yet.
 | 12 | Compact password generator layout | 2026-11-27 | 2d48640 | — |
 | 13 | Add Cisco Config credential redaction | 2026-11-27 | fd36d95 | — |
 | 14 | Improve Packetory search discovery | 2026-11-27 | b08146a | [20261127-packetory-search](./quick/20261127-packetory-search/) |
+| 15 | Add line numbers to both TextFSM editors | 2026-11-28 | 3c66368 | — |
 
 ## Deferred Items
 
