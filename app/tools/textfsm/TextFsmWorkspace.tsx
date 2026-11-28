@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { DropdownMenu } from "radix-ui";
 import { Button } from "@/components/ui/button";
+import { Switch } from "@/components/ui/switch";
 import { NumberedTextarea } from "./NumberedTextarea";
 import { createTextFsmClient } from "@/lib/textfsm/client";
 import type { TextFsmOutcome } from "@/lib/textfsm/types";
@@ -22,6 +23,9 @@ export function TextFsmWorkspace() {
   const [snippetNote, setSnippetNote] = useState("");
   const editor = useRef<HTMLTextAreaElement>(null);
   const focusEditorAfterMenu = useRef(false);
+  const [live, setLive] = useState(false);
+  const liveTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const liveRequest = useRef(false);
   const [working, setWorking] = useState(false);
   const [outcome, setOutcome] = useState<TextFsmOutcome>();
   const request = useRef(0);
@@ -34,6 +38,7 @@ export function TextFsmWorkspace() {
   }, [client]);
 
   function invalidate() {
+    clearTimeout(liveTimer.current);
     request.current++;
     busy.current = false;
     client.cancel();
@@ -41,18 +46,27 @@ export function TextFsmWorkspace() {
     setOutcome(undefined);
   }
 
-  async function parse() {
+  const parse = useCallback(async (automatic = false) => {
+    clearTimeout(liveTimer.current);
     if (!ready || busy.current) return;
     const active = ++request.current;
     busy.current = true;
+    liveRequest.current = automatic;
     setWorking(true);
     setOutcome(undefined);
     const result = await client.parse({ text, template });
     if (request.current !== active) return;
     busy.current = false;
     setWorking(false);
+    liveRequest.current = false;
     setOutcome(result);
-  }
+  }, [client, ready, template, text]);
+
+  useEffect(() => {
+    if (!live || !ready) return;
+    liveTimer.current = setTimeout(() => void parse(true), 350);
+    return () => clearTimeout(liveTimer.current);
+  }, [live, parse, ready]);
 
   function replaceSources(nextTemplate: string, nextText?: string) {
     const replacesTemplate = !!template && template !== nextTemplate;
@@ -66,6 +80,7 @@ export function TextFsmWorkspace() {
     invalidate();
     setTemplate(nextTemplate);
     if (nextText !== undefined) setText(nextText);
+    if (nextTemplate.trim() || nextText?.trim()) client.warm();
     setUndo(undefined);
     setSnippetNote("");
     return true;
@@ -127,7 +142,11 @@ export function TextFsmWorkspace() {
         <div className="min-w-0 space-y-2">
           <label htmlFor="cli-output" className="flex min-h-7 items-center text-sm font-medium">CLI output</label>
           <NumberedTextarea id="cli-output" placeholder="Paste device command output" value={text}
-            onChange={(event) => { invalidate(); setText(event.target.value); }} spellCheck={false} />
+            onChange={(event) => {
+              invalidate();
+              if (event.target.value.trim()) client.warm();
+              setText(event.target.value);
+            }} spellCheck={false} />
         </div>
         <div className="min-w-0 space-y-2">
           <div className="flex min-h-7 flex-wrap items-center justify-between gap-x-2 gap-y-1">
@@ -167,6 +186,7 @@ export function TextFsmWorkspace() {
                 placeholder="Paste a template or insert a snippet" value={template} spellCheck={false}
                 onChange={(event) => {
                   invalidate();
+                  if (event.target.value.trim()) client.warm();
                   setTemplate(event.target.value);
                   setUndo(undefined);
                   setSnippetNote("");
@@ -204,6 +224,15 @@ export function TextFsmWorkspace() {
         <Button disabled={!ready || working} onClick={() => void parse()} aria-describedby="parse-shortcut">Parse</Button>
         <span id="parse-shortcut" className="sr-only">Control or Command plus Enter</span>
         {working && <Button variant="outline" onClick={() => client.cancel()}>Cancel</Button>}
+        <label className="inline-flex items-center gap-2 text-sm">
+          <Switch checked={live} onCheckedChange={(enabled) => {
+            setLive(enabled);
+            if (enabled) return;
+            clearTimeout(liveTimer.current);
+            if (busy.current && liveRequest.current) client.cancel();
+          }} />
+          Live parsing
+        </label>
         <Feedback outcome={outcome} working={working} />
       </div>
       {outcome?.status === "ok" && outcome.rows.length > 0 && <Results result={outcome} />}

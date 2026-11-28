@@ -105,3 +105,29 @@ for (const scenario of [
     await testInfo.attach("workspace", { path, contentType: "image/png" });
   });
 }
+
+test("warms on input and only parses edits after live parsing is enabled", async ({ page, context }) => {
+  await page.goto("/tools/textfsm");
+  const live = page.getByRole("switch", { name: "Live parsing" });
+  await expect(live).not.toBeChecked();
+  const warm = context.waitForEvent("request", {
+    predicate: (request) => request.url().endsWith("/pyodide.mjs"),
+  });
+  await page.getByLabel("CLI output").fill("Gi0/1 up");
+  await warm;
+  page.once("dialog", (dialog) => dialog.accept());
+  await page.getByRole("button", { name: "Start from an example", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Parse", exact: true })).toBeEnabled();
+  await expect(page.getByRole("table")).toHaveCount(0);
+  await live.click();
+  await expect(page.getByRole("cell", { name: "Gi0/3" })).toBeVisible();
+  await page.getByLabel("CLI output").fill("Gi0/9 down");
+  await expect(page.getByRole("cell", { name: "Gi0/9" })).toBeVisible();
+  await live.click();
+  await page.getByLabel("CLI output").fill("Gi0/8 up");
+  await expect(page.getByRole("cell", { name: "Gi0/8" }).waitFor({ timeout: 700 })).rejects.toThrow(/Timeout/);
+  await page.getByRole("button", { name: "Parse", exact: true }).click();
+  await expect(page.getByRole("cell", { name: "Gi0/8" })).toBeVisible();
+  await page.reload();
+  await expect(live).not.toBeChecked();
+});

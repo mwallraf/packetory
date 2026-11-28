@@ -35,3 +35,26 @@ it("times out, ignores the terminated worker, and retries with a fresh worker", 
   await expect(retry).resolves.toEqual(empty);
   client.dispose();
 });
+
+it("warms once without sending input and keeps startup alive when a queued parse is cancelled", async () => {
+  const active = fakeWorker();
+  const makeWorker = vi.fn().mockReturnValue(active.port);
+  const client = createTextFsmClient(makeWorker);
+  client.warm();
+  client.warm();
+  expect(makeWorker).toHaveBeenCalledOnce();
+  const first = client.parse({ template: "old", text: "old" });
+  client.cancel();
+  await expect(first).resolves.toEqual({ status: "cancelled" });
+  expect(active.worker.terminate).not.toHaveBeenCalled();
+  expect(active.worker.postMessage).not.toHaveBeenCalled();
+
+  const input = { template: "new", text: "new" };
+  const latest = client.parse(input);
+  active.send({ status: "ready" });
+  expect(active.worker.postMessage).toHaveBeenCalledExactlyOnceWith(input);
+  const result = { status: "ok" as const, headers: ["VALUE"], rows: [] };
+  active.send(result);
+  await expect(latest).resolves.toEqual(result);
+  client.dispose();
+});
