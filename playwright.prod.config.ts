@@ -28,6 +28,6 @@ export default defineConfig({
     url: "http://localhost:3101",
     reuseExistingServer: false,
     timeout: 180_000,
-    env: { HASH_SMOKE: "1", DIFF_SMOKE: "1", TEXTFSM_SMOKE: "1", TEXTFSM_TRIAL: "1" },
+    env: { HASH_SMOKE: "1", DIFF_SMOKE: "1", TEXTFSM_SMOKE: "1" },
   },
 });

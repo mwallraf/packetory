@@ -37,6 +37,10 @@ export const relatedTools: Readonly<Record<string, readonly RelatedTool[] | unde
     { name: "Bitwarden Generator", href: "https://bitwarden.com/help/generator/", description: "Generate passwords and save them directly in your Bitwarden vault." },
     { name: "KeePassXC", href: "https://keepassxc.org/docs/KeePassXC_GettingStarted", description: "Generate passwords and passphrases inside a desktop password manager." },
   ],
+  textfsm: [
+    { name: "NTC Templates", href: "https://github.com/networktocode/ntc-templates", description: "Browse TextFSM templates for network devices." },
+    { name: "TextFSM syntax guide", href: "https://github.com/google/textfsm/wiki/TextFSM", description: "Look up value options, states and rule actions." },
+  ],
   diff: [
     { name: "Meld", href: "https://meldmerge.org/", description: "Compare files or entire folders with a desktop tool." },
     { name: "Hash Generator", href: "/tools/hash", description: "Compute a digest to check whether two text snippets match exactly." },

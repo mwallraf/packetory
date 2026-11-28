@@ -4,9 +4,9 @@ import { getSortedTools, getToolBySlug, tools } from "./registry";
 
 describe("tools/registry", () => {
   it("contains the active tool entries", () => {
-    expect(tools).toHaveLength(9);
+    expect(tools).toHaveLength(10);
     const slugs = tools.map((t) => t.slug).sort();
-    expect(slugs).toEqual(["bgp", "config", "diff", "dns", "hash", "mac", "password", "subnet", "uuid"]);
+    expect(slugs).toEqual(["bgp", "config", "diff", "dns", "hash", "mac", "password", "subnet", "textfsm", "uuid"]);
   });
 
   it("getSortedTools() sorts by featured desc, then name asc (case-insensitive)", () => {
@@ -21,6 +21,7 @@ describe("tools/registry", () => {
       "mac",
       "password",
       "diff",
+      "textfsm",
     ]);
   });
 
@@ -57,6 +58,7 @@ describe("tools/registry", () => {
       config: "active",
       password: "active",
       diff: "active",
+      textfsm: "active",
       bgp: "active",
     });
   });

@@ -38,6 +38,7 @@ describe("app/sitemap", () => {
         `${BASE_URL}/tools/password`,
         `${BASE_URL}/tools/diff`,
         `${BASE_URL}/tools/bgp`,
+        `${BASE_URL}/tools/textfsm`,
       ].sort()
     );
   });

@@ -127,6 +127,18 @@ export const tools: ToolDefinition[] = [
     featured: false,
   },
   {
+    slug: "textfsm",
+    name: "TextFSM Parser",
+    shortName: "TextFSM",
+    description: "Parse network CLI output into structured rows with editable TextFSM templates. Browse the NTC catalog and copy results as JSON in your browser.",
+    category: "network",
+    keywords: ["textfsm", "parser", "ntc templates", "network automation", "cli output", "json"],
+    icon: "ListTree",
+    status: "active",
+    clientOnly: true,
+    featured: false,
+  },
+  {
     slug: "bgp",
     name: "BGP Looking Glass",
     shortName: "BGP",

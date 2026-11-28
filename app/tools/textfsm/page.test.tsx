@@ -1,12 +1,11 @@
-import { afterEach, expect, it, vi } from "vitest";
+import { expect, it } from "vitest";
+import sitemap from "@/app/sitemap";
 import Page, { metadata } from "./page";
 
-afterEach(() => vi.unstubAllEnvs());
-
-it("requires the trial flag and keeps the route out of search indexing", () => {
-  vi.stubEnv("TEXTFSM_TRIAL", undefined);
-  expect(Page).toThrow("NEXT_HTTP_ERROR_FALLBACK;404");
-  vi.stubEnv("TEXTFSM_TRIAL", "1");
+it("serves the discoverable page at its canonical sitemap URL", () => {
   expect(Page().type).toBe("main");
-  expect(metadata.robots).toEqual({ index: false, follow: false });
+  const url = "https://packetory.dev/tools/textfsm";
+  expect(metadata.alternates?.canonical).toBe(url);
+  expect(metadata.openGraph?.url).toBe(url);
+  expect(sitemap()).toContainEqual({ url });
 });

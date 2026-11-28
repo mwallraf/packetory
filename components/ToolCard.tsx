@@ -7,6 +7,7 @@ import {
   Globe,
   Hash,
   KeyRound,
+  ListTree,
   Network,
   Route,
   type LucideIcon,
@@ -38,6 +39,7 @@ export const ICONS: Record<string, LucideIcon> = {
   FileDiff,
   FileTerminal,
   KeyRound,
+  ListTree,
 };
 
 /** Throws unless `name` is an own-property ICONS entry (prototype keys such
