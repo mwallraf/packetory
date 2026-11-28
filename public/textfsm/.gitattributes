@@ -1,0 +1,3 @@
+# Preserve the bytes of upstream assets, including line endings and whitespace.
+runtime/** -text -whitespace
+ntc/** -text -whitespace
