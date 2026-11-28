@@ -1,8 +1,8 @@
 ---
 phase: 20
-status: draft
-nyquist_compliant: false
-wave_0_complete: false
+status: complete
+nyquist_compliant: true
+wave_0_complete: true
 ---
 
 # Phase 20 Validation Strategy

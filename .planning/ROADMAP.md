@@ -43,12 +43,12 @@
 3. Review narrow and wide layouts and record first-run and repeat parse timings.
 4. Present the trial locally for user review.
 
-**Plans:** 2 plans
+**Plans:** 2/2 plans complete
 **Wave 1**
-- [ ] 20-01-PLAN.md — Local workspace and example-to-results flow
+- [x] 20-01-PLAN.md — Local workspace and example-to-results flow
 
 **Wave 2** *(blocked on Wave 1 completion)*
-- [ ] 20-02-PLAN.md — Template picker, editor snippets and local review
+- [x] 20-02-PLAN.md — Template picker, editor snippets and local review
 
 
 <details>
