@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { DropdownMenu } from "radix-ui";
 import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
+import { NumberedTextarea } from "./NumberedTextarea";
 import { createTextFsmClient } from "@/lib/textfsm/client";
 import type { TextFsmOutcome } from "@/lib/textfsm/types";
 import { example } from "./example";
@@ -126,7 +126,7 @@ export function TextFsmWorkspace() {
       <div className="grid min-w-0 gap-4 md:grid-cols-2">
         <div className="min-w-0 space-y-2">
           <label htmlFor="cli-output" className="flex min-h-7 items-center text-sm font-medium">CLI output</label>
-          <Textarea id="cli-output" className="min-h-40 font-mono md:min-h-52" placeholder="Paste device command output" value={text}
+          <NumberedTextarea id="cli-output" placeholder="Paste device command output" value={text}
             onChange={(event) => { invalidate(); setText(event.target.value); }} spellCheck={false} />
         </div>
         <div className="min-w-0 space-y-2">
@@ -163,7 +163,7 @@ export function TextFsmWorkspace() {
           </div>
           {editorOpen ? (
             <>
-              <Textarea ref={editor} id="fsm-template" className="min-h-40 font-mono md:min-h-52"
+              <NumberedTextarea ref={editor} id="fsm-template"
                 placeholder="Paste a template or insert a snippet" value={template} spellCheck={false}
                 onChange={(event) => {
                   invalidate();
