@@ -1,42 +1,43 @@
 ---
 gsd_state_version: "1.0"
-milestone: v1.5
-status: Awaiting next milestone
-stopped_at: Phase 18 complete — all phases complete
-last_updated: "2026-11-27T16:43:21.442Z"
-last_activity: 2026-11-27
-last_activity_desc: Milestone v1.5 completed and archived
-state_head: 2d816f627ce11860490e48517eb6e9df11bad493
+milestone: v1.6
+current_phase: 20
+status: completed
+stopped_at: Phase 20 complete — all phases complete
+last_updated: "2026-11-28T18:35:08.930Z"
+last_activity: 2026-11-28
+last_activity_desc: Phase 20 complete
+state_head: c91275aa2eb21e8cc1d831ad95891762f9d92bfb
 progress:
   total_phases: 2
   completed_phases: 2
-  total_plans: 2
-  completed_plans: 2
-milestone_name: BGP Looking Glass
-current_phase: 18
+  total_plans: 4
+  completed_plans: 4
+milestone_name: TextFSM Parser Trial
 ---
 
 # Project State
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-11-27)
+See: .planning/PROJECT.md (updated 2026-11-28)
 
 **Core value:** Zero-effort, instant results — every tool shows a useful output immediately with no login, no required input, and one-click copy.
-**Current focus:** v1.5 BGP Looking Glass archived locally. Awaiting the next milestone.
+**Current focus:** v1.6 TextFSM Parser Trial on the local trial branch.
 
 ## Current Position
 
-Phase: Milestone v1.5 complete
-Plan: —
-Status: Awaiting next milestone
-Last activity: 2026-11-27 — Milestone v1.5 completed and archived
+Phase: 20
+Plan: 2 of 2 complete
+Status: All phases complete
+Last activity: 2026-11-28 — Phase 20 complete
+
 
 ## Performance Metrics
 
 **Velocity:**
 
-- Total plans completed: 70
+- Total plans completed: 74
 - Average duration: - min
 - Total execution time: 0 hours
 
@@ -62,6 +63,8 @@ Last activity: 2026-11-27 — Milestone v1.5 completed and archived
 | 16 | 3 | - | - |
 | 17 | 1 | - | - |
 | 18 | 1 | - | - |
+| 19 | 2 | - | - |
+| 20 | 2 | - | - |
 
 **Recent Trend:**
 
@@ -214,6 +217,9 @@ None yet.
 | 12 | Compact password generator layout | 2026-11-27 | 2d48640 | — |
 | 13 | Add Cisco Config credential redaction | 2026-11-27 | fd36d95 | — |
 | 14 | Improve Packetory search discovery | 2026-11-27 | b08146a | [20261127-packetory-search](./quick/20261127-packetory-search/) |
+| 15 | Add line numbers to both TextFSM editors | 2026-11-28 | 3c66368 | — |
+| 16 | Add opt-in TextFSM live parsing and warm-up | 2026-11-28 | c2e5604 | — |
+| 17 | Integrate TextFSM discovery and deploy Vercel Preview | 2026-11-28 | c91275a | — |
 
 ## Deferred Items
 
@@ -233,12 +239,12 @@ None. The batched UAT for phases 11-14 was completed on 2026-11-12, and the stal
 ## Session Continuity
 
 Last session: 2026-11-27T16:23:13.166Z
-Stopped at: Phase 18 complete — all phases complete
-Resume file: .planning/milestones/v1.5-phases/18-asn-and-address-registration/18-UI-SPEC.md
+Stopped at: Phase 20 complete — all phases complete
+Resume file: .planning/ROADMAP.md
 
 ## Operator Next Steps
 
 
 
 
-- Start the next milestone with $gsd-new-milestone
+- Review the local trial before deciding whether to keep it. See .planning/phases/20-guided-workspace-and-local-review/20-LOCAL-REVIEW.md.

@@ -1,0 +1,6 @@
+# Phase 19 Research
+
+- [TextFSM 2.1.0](https://pypi.org/project/textfsm/2.1.0/#files) provides a small pure-Python wheel. Use upstream parsing with fresh parser state for each input. Preserve header order, string cells and list-valued cells. Treat zero rows as a successful parse with headers.
+- [Pyodide worker docs](https://pyodide.org/en/stable/usage/webworker.html) specify module workers. Follow lib/text-diff/client.ts for worker lifecycle and the production smoke pattern for verifying the Next.js bundle. Pin runtime assets and verify the actual delivery path in the tracer. Published [size measurements](https://github.com/pyodide/pyodide/issues/6032) make cold-loading time worth recording separately.
+- [NTC v9.4.0](https://github.com/networktocode/ntc-templates/releases/tag/v9.4.0) provides a stable source for the index, templates and fixture corpus. Read the index as CSV and retain raw command aliases as metadata. Generate readable labels from filename stems after stripping the platform prefix, with explicit human-readable platform labels where appropriate. Selecting a template does not require evaluating the index command regex.
+- Retain upstream licenses and applicable notices. Pin hashes and verify assets during preparation. Serve the runtime and catalog assets locally on demand, without browser requests to GitHub or PyPI.

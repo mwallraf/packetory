@@ -9,7 +9,46 @@
 - ✅ **v1.4 Text Diff** — Phases 15–16 ([completed locally 2026-11-27](milestones/v1.4-ROADMAP.md))
 - ✅ **v1.5 BGP Looking Glass** — Phases 17–18 ([completed locally 2026-11-27](milestones/v1.5-ROADMAP.md))
 
+- **v1.6 TextFSM Parser Trial** — Phases 19–20 (approved)
+
 ## Phases
+
+### Phase 19: Browser parser and template catalog
+
+**Goal:** Establish compatible, bounded local parsing and template lookup.
+
+**Requirements:** FSM-01, FSM-02
+
+**Success Criteria** (what must be TRUE):
+1. Compare representative results with upstream TextFSM fixtures.
+2. Verify the worker can recover from a timed-out or cancelled parse.
+3. Find and load a template from the pinned NTC catalog using a readable platform and command label.
+
+**Plans:** 2/2 plans complete
+**Wave 1**
+- [x] 19-01-PLAN.md — Browser parser and production worker verification
+
+**Wave 2** *(blocked on Wave 1 completion)*
+- [x] 19-02-PLAN.md — Versioned NTC catalog and integration verification
+
+### Phase 20: Guided workspace and local review
+
+**Goal:** Deliver a clean local trial and enough evidence to decide whether to keep it.
+
+**Requirements:** FSM-03, FSM-04, FSM-05, FSM-06
+
+**Success Criteria** (what must be TRUE):
+1. Run a working example, edit a template with snippets and copy parsed JSON.
+2. Verify actionable feedback for invalid templates and zero rows.
+3. Review narrow and wide layouts and record first-run and repeat parse timings.
+4. Present the trial locally for user review.
+
+**Plans:** 2/2 plans complete
+**Wave 1**
+- [x] 20-01-PLAN.md — Local workspace and example-to-results flow
+
+**Wave 2** *(blocked on Wave 1 completion)*
+- [x] 20-02-PLAN.md — Template picker, editor snippets and local review
 
 
 <details>
